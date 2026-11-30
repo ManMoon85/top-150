@@ -230,6 +230,21 @@ button{cursor:pointer;font-family:inherit;}
 <!-- MOBILE OVERLAY -->
 <div id="overlay"></div>
 
+<!-- ADMIN EDIT DATES MODAL -->
+<div id="editModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:14px;padding:28px;width:320px;box-shadow:0 8px 32px rgba(0,0,0,.2);">
+    <h3 style="margin-bottom:18px;font-size:1rem;color:#0f1f35;">⚙️ Edit Challenge Dates</h3>
+    <label style="font-size:0.8rem;color:#64748b;display:block;margin-bottom:4px;">Start Date</label>
+    <input type="date" id="editStart" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:14px;font-size:0.9rem;"/>
+    <label style="font-size:0.8rem;color:#64748b;display:block;margin-bottom:4px;">End Date</label>
+    <input type="date" id="editEnd" style="width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:20px;font-size:0.9rem;"/>
+    <div style="display:flex;gap:10px;">
+      <button onclick="saveEditDates()" style="flex:1;background:#6c63ff;color:#fff;border:none;border-radius:8px;padding:10px;font-weight:600;cursor:pointer;">Save</button>
+      <button onclick="closeEditModal()" style="flex:1;background:#e8edf4;color:#1e293b;border:none;border-radius:8px;padding:10px;font-weight:600;cursor:pointer;">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <!-- SIDEBAR -->
 <aside id="sidebar">
   <div class="sb-logo">
@@ -248,21 +263,6 @@ button{cursor:pointer;font-family:inherit;}
   </nav>
   <div id="adminEditWrap" style="display:none;padding:0 20px 10px;">
     <button onclick="openEditDates()" style="background:var(--purple);color:#fff;border:none;border-radius:6px;padding:7px 12px;font-size:0.75rem;cursor:pointer;width:100%;">⚙️ Edit Dates</button>
-  </div>
-
-  <!-- Admin Edit Modal -->
-  <div id="editModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;align-items:center;justify-content:center;">
-    <div style="background:#fff;border-radius:14px;padding:28px;width:320px;box-shadow:0 8px 32px rgba(0,0,0,.2);">
-      <h3 style="margin-bottom:18px;font-size:1rem;color:var(--navy);">⚙️ Edit Challenge Dates</h3>
-      <label style="font-size:0.8rem;color:var(--sub);display:block;margin-bottom:4px;">Start Date</label>
-      <input type="date" id="editStart" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:14px;font-size:0.9rem;"/>
-      <label style="font-size:0.8rem;color:var(--sub);display:block;margin-bottom:4px;">End Date</label>
-      <input type="date" id="editEnd" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:20px;font-size:0.9rem;"/>
-      <div style="display:flex;gap:10px;">
-        <button onclick="saveEditDates()" style="flex:1;background:var(--purple);color:#fff;border:none;border-radius:8px;padding:10px;font-weight:600;cursor:pointer;">Save</button>
-        <button onclick="closeEditModal()" style="flex:1;background:var(--bg2);color:var(--text);border:none;border-radius:8px;padding:10px;font-weight:600;cursor:pointer;">Cancel</button>
-      </div>
-    </div>
   </div>
   <div class="sb-footer">ManIdea © 2026</div>
 </aside>
