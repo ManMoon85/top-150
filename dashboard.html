@@ -249,6 +249,21 @@ button{cursor:pointer;font-family:inherit;}
   <div id="adminEditWrap" style="display:none;padding:0 20px 10px;">
     <button onclick="openEditDates()" style="background:var(--purple);color:#fff;border:none;border-radius:6px;padding:7px 12px;font-size:0.75rem;cursor:pointer;width:100%;">⚙️ Edit Dates</button>
   </div>
+
+  <!-- Admin Edit Modal -->
+  <div id="editModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:14px;padding:28px;width:320px;box-shadow:0 8px 32px rgba(0,0,0,.2);">
+      <h3 style="margin-bottom:18px;font-size:1rem;color:var(--navy);">⚙️ Edit Challenge Dates</h3>
+      <label style="font-size:0.8rem;color:var(--sub);display:block;margin-bottom:4px;">Start Date</label>
+      <input type="date" id="editStart" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:14px;font-size:0.9rem;"/>
+      <label style="font-size:0.8rem;color:var(--sub);display:block;margin-bottom:4px;">End Date</label>
+      <input type="date" id="editEnd" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;margin-bottom:20px;font-size:0.9rem;"/>
+      <div style="display:flex;gap:10px;">
+        <button onclick="saveEditDates()" style="flex:1;background:var(--purple);color:#fff;border:none;border-radius:8px;padding:10px;font-weight:600;cursor:pointer;">Save</button>
+        <button onclick="closeEditModal()" style="flex:1;background:var(--bg2);color:var(--text);border:none;border-radius:8px;padding:10px;font-weight:600;cursor:pointer;">Cancel</button>
+      </div>
+    </div>
+  </div>
   <div class="sb-footer">ManIdea © 2026</div>
 </aside>
 
@@ -555,17 +570,26 @@ document.getElementById("logoutBtn2").addEventListener("click",doLogout);
 
 /* ── ADMIN EDIT DATES ── */
 function openEditDates(){
-  const s = prompt("New Start Date (YYYY-MM-DD):", CHALLENGE_START.toISOString().slice(0,10));
-  if(!s) return;
-  const e = prompt("New End Date (YYYY-MM-DD):", CHALLENGE_END.toISOString().slice(0,10));
-  if(!e) return;
+  document.getElementById("editStart").value = CHALLENGE_START.toISOString().slice(0,10);
+  document.getElementById("editEnd").value   = CHALLENGE_END.toISOString().slice(0,10);
+  document.getElementById("editModal").style.display = "flex";
+}
+function closeEditModal(){
+  document.getElementById("editModal").style.display = "none";
+}
+function saveEditDates(){
+  const s = document.getElementById("editStart").value;
+  const e = document.getElementById("editEnd").value;
+  if(!s||!e){ alert("Both dates required."); return; }
   const ns=new Date(s+"T00:00:00"), ne=new Date(e+"T23:59:59");
   if(isNaN(ns)||isNaN(ne)){ alert("Invalid date."); return; }
+  if(ne<=ns){ alert("End date must be after start date."); return; }
   CHALLENGE_START.setTime(ns.getTime());
   CHALLENGE_END.setTime(ne.getTime());
   document.getElementById("bannerStart").textContent = CHALLENGE_START.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
   document.getElementById("bannerEnd").textContent   = CHALLENGE_END.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
   updateCountdown();
+  closeEditModal();
 }
 
 /* ── AUTH GUARD ── */
