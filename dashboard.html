@@ -246,6 +246,9 @@ button{cursor:pointer;font-family:inherit;}
     <div class="sb-item" data-page="leaderboard"><span class="sb-icon">📊</span> Leaderboard</div>
     <div class="sb-item logout-item" id="logoutBtn"><span class="sb-icon">🚪</span> Logout</div>
   </nav>
+  <div id="adminEditWrap" style="display:none;padding:0 20px 10px;">
+    <button onclick="openEditDates()" style="background:var(--purple);color:#fff;border:none;border-radius:6px;padding:7px 12px;font-size:0.75rem;cursor:pointer;width:100%;">⚙️ Edit Dates</button>
+  </div>
   <div class="sb-footer">ManIdea © 2026</div>
 </aside>
 
@@ -483,8 +486,9 @@ const firebaseConfig = {
   appId:"1:416933820616:web:c214c0b856f6a6adbecdfd",
   measurementId:"G-HT5CZH2MDZ"
 };
-const CHALLENGE_START = new Date("2026-10-23T00:00:00");
-const CHALLENGE_END   = new Date("2026-12-20T23:59:59");
+const CHALLENGE_START = new Date("2026-12-01T00:00:00");
+const CHALLENGE_END   = new Date("2027-01-14T23:59:59");
+const ADMIN_EMAIL     = "pmanjunatha9182@gmail.com";
 
 const app  = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -549,11 +553,27 @@ async function doLogout(){ await signOut(auth); window.location.href="index.html
 document.getElementById("logoutBtn").addEventListener("click",doLogout);
 document.getElementById("logoutBtn2").addEventListener("click",doLogout);
 
+/* ── ADMIN EDIT DATES ── */
+function openEditDates(){
+  const s = prompt("New Start Date (YYYY-MM-DD):", CHALLENGE_START.toISOString().slice(0,10));
+  if(!s) return;
+  const e = prompt("New End Date (YYYY-MM-DD):", CHALLENGE_END.toISOString().slice(0,10));
+  if(!e) return;
+  const ns=new Date(s+"T00:00:00"), ne=new Date(e+"T23:59:59");
+  if(isNaN(ns)||isNaN(ne)){ alert("Invalid date."); return; }
+  CHALLENGE_START.setTime(ns.getTime());
+  CHALLENGE_END.setTime(ne.getTime());
+  document.getElementById("bannerStart").textContent = CHALLENGE_START.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+  document.getElementById("bannerEnd").textContent   = CHALLENGE_END.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+  updateCountdown();
+}
+
 /* ── AUTH GUARD ── */
 let currentUser=null, allMembers=[];
 onAuthStateChanged(auth, async user=>{
   if(!user){ window.location.href="index.html"; return; }
   currentUser=user;
+  if(user.email===ADMIN_EMAIL) document.getElementById("adminEditWrap").style.display="block";
   await loadAllMembers();
   await loadUserData(user);
   renderDashboardLb();
